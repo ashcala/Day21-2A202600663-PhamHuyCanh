@@ -123,8 +123,9 @@ jobs:
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
+            git config --global --add safe.directory /opt/mlops-lab
             cd /opt/mlops-lab
-            git pull origin main
+            sudo git pull origin main
             sudo systemctl restart mlops-serve
             sleep 5
-            curl -f http://localhost:8000/health || exit 1
+            curl -f http://localhost:8000/health || (sudo journalctl -u mlops-serve --no-pager | tail -n 20 && exit 1)
