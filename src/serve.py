@@ -16,8 +16,10 @@ def download_model():
     """Tải file model.pkl từ GCS về máy khi server khởi động."""
     try:
         os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
-        # 2.6.1 - 2.6.5
-        client = storage.Client()
+        if os.path.exists("/opt/mlops-lab/sa-key.json"):
+            client = storage.Client.from_service_account_json("/opt/mlops-lab/sa-key.json")
+        else:
+            client = storage.Client()
         bucket = client.bucket(GCS_BUCKET)
         blob = bucket.blob(GCS_MODEL_KEY)
         blob.download_to_filename(MODEL_PATH)
