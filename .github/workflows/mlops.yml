@@ -126,6 +126,8 @@ jobs:
             git config --global --add safe.directory /opt/mlops-lab
             cd /opt/mlops-lab
             sudo git pull origin main
+            echo '${{ secrets.CLOUD_CREDENTIALS }}' | sudo tee /opt/mlops-lab/sa-key.json > /dev/null
+            sudo systemctl daemon-reload
             sudo systemctl restart mlops-serve
             sleep 5
             curl -f http://localhost:8000/health || (sudo journalctl -u mlops-serve --no-pager | tail -n 20 && exit 1)
