@@ -1,0 +1,12 @@
+[Unit]
+Description=MLOps FastAPI Server
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/mlops-lab
+ExecStart=/opt/mlops-lab/venv/bin/uvicorn src.serve:app --host 0.0.0.0 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
