@@ -127,6 +127,7 @@ jobs:
             cd /opt/mlops-lab
             sudo git pull origin main
             echo '${{ secrets.CLOUD_CREDENTIALS }}' | sudo tee /opt/mlops-lab/sa-key.json > /dev/null
+            sudo cp mlops-serve.service /etc/systemd/system/
             sudo systemctl daemon-reload
             sudo systemctl restart mlops-serve
             sleep 5
