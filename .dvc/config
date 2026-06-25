@@ -1,0 +1,5 @@
+[core]
+    remote = myremote
+['remote "myremote"']
+    url = gs://canhph-mlops-bucket/dvc
+    credentialpath = ../sa-key.json
