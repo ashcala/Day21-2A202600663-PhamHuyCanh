@@ -48,10 +48,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Authenticate to Cloud Storage
-        # 2.11.2
         run: |
-          echo '${{ secrets.CLOUD_CREDENTIALS }}' > /tmp/sa-key.json
-          echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa-key.json" >> $GITHUB_ENV
+          echo '${{ secrets.CLOUD_CREDENTIALS }}' > sa-key.json
+          echo "GOOGLE_APPLICATION_CREDENTIALS=sa-key.json" >> $GITHUB_ENV
 
       - name: Pull data with DVC
         # 2.11.3
