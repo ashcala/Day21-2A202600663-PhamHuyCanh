@@ -7,8 +7,8 @@ import os
 app = FastAPI()
 
 # Đọc tên bucket từ biến môi trường
-GCS_BUCKET = os.environ.get("GCS_BUCKET", "default_bucket_name")
-GCS_MODEL_KEY = "models/latest/model.pkl"
+GCS_BUCKET = os.environ.get("GCS_BUCKET", "canhph-mlops-bucket")
+GCS_MODEL_KEY = "models/model.pkl"
 MODEL_PATH = os.path.expanduser("~/models/model.pkl")
 
 
